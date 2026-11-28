@@ -1,1 +1,729 @@
 
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MERITE 2026 | Poyiloor Central LP School</title>
+
+<meta name="theme-color" content="#0f3a2e">
+
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --green:#0f3a2e;
+  --gold:#f2b632;
+  --light:#f3f7f4;
+}
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  font-family:'Nunito',sans-serif;
+  background:var(--light);
+  color:var(--green);
+}
+
+header{
+  background:#fff;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  border-bottom:1px solid #e0e8e2;
+}
+
+header img{
+  width:55px;
+  height:55px;
+  object-fit:contain;
+}
+
+.school-name{
+  font-size:15px;
+  font-weight:900;
+}
+
+.school-name small{
+  display:block;
+  font-size:11px;
+  color:#74867b;
+}
+
+.hero{
+  background:linear-gradient(135deg,#092c22,#196047);
+  color:white;
+  text-align:center;
+  padding:55px 20px 60px;
+  border-bottom:5px solid var(--gold);
+}
+
+.trophy{
+  font-size:55px;
+}
+
+.eyebrow{
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:4px;
+  color:var(--gold);
+  margin-top:15px;
+}
+
+.hero h1{
+  font-size:clamp(45px,10vw,90px);
+  line-height:1;
+  letter-spacing:-2px;
+  margin:15px 0;
+  color:var(--gold);
+  font-weight:900;
+}
+
+.hero h2{
+  font-size:22px;
+  margin:10px 0;
+}
+
+.hero p{
+  color:#d8e7de;
+  font-size:14px;
+}
+
+.date{
+  display:inline-block;
+  padding:8px 18px;
+  border:1px solid #ffffff55;
+  border-radius:30px;
+  margin-top:12px;
+  font-size:13px;
+}
+
+.container{
+  max-width:1250px;
+  margin:auto;
+  padding:28px 16px;
+}
+
+.toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+  margin-bottom:25px;
+}
+
+.toolbar h2{
+  margin:0;
+  font-size:25px;
+}
+
+#photoCount{
+  font-size:13px;
+  color:#718078;
+}
+
+.btn{
+  border:0;
+  border-radius:10px;
+  padding:12px 18px;
+  background:var(--green);
+  color:white;
+  font-family:inherit;
+  font-weight:800;
+  font-size:13px;
+  cursor:pointer;
+  text-decoration:none;
+  display:inline-block;
+}
+
+.gold{
+  background:var(--gold);
+  color:var(--green);
+}
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:15px;
+}
+
+.photo-card{
+  background:white;
+  border-radius:13px;
+  overflow:hidden;
+  box-shadow:0 4px 16px #0000000d;
+}
+
+.photo-card img{
+  display:block;
+  width:100%;
+  aspect-ratio:1/1;
+  object-fit:cover;
+  cursor:zoom-in;
+  transition:transform .25s;
+}
+
+.photo-card img:hover{
+  transform:scale(1.03);
+}
+
+.photo-info{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px;
+  gap:5px;
+}
+
+.photo-number{
+  font-size:12px;
+  font-weight:800;
+}
+
+.download{
+  font-size:12px;
+  font-weight:800;
+  text-decoration:none;
+  color:var(--green);
+  background:#edf4ee;
+  padding:7px 10px;
+  border-radius:7px;
+}
+
+#status{
+  padding:35px 10px;
+  text-align:center;
+  color:#64766a;
+}
+
+.viewer[hidden]{
+  display:none;
+}
+
+.viewer{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  background:#07110e;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  padding:15px;
+}
+
+.viewer-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.viewer button{
+  background:#ffffff18;
+  border:0;
+  color:white;
+  font-size:24px;
+  padding:10px 15px;
+  border-radius:10px;
+  cursor:pointer;
+}
+
+.viewer-main{
+  flex:1;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+
+.viewer-main img{
+  max-width:calc(100% - 90px);
+  max-height:100%;
+  object-fit:contain;
+}
+
+.viewer-bottom{
+  text-align:center;
+  padding:12px 0;
+}
+
+.viewer-bottom p{
+  font-size:12px;
+  color:#b5c8bc;
+}
+
+footer{
+  background:var(--green);
+  color:white;
+  padding:35px 20px;
+  text-align:center;
+}
+
+footer p{
+  font-size:13px;
+  color:#c3d5ca;
+}
+
+@media(max-width:900px){
+  .gallery{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px){
+  .gallery{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+
+  .hero{
+    padding:35px 15px 40px;
+  }
+
+  .photo-info{
+    padding:9px;
+  }
+
+  .download{
+    font-size:10px;
+    padding:6px;
+  }
+
+  .viewer button{
+    padding:8px;
+    font-size:20px;
+  }
+
+  .viewer-main img{
+    max-width:calc(100% - 65px);
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{
+    transition:none!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="../logo.png" alt="School Logo">
+  <div class="school-name">
+    POYILOOR CENTRAL LP SCHOOL
+    <small>ESTABLISHED 1928</small>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="trophy">🏆</div>
+
+  <div class="eyebrow">
+    STUDENT FELICITATION CEREMONY
+  </div>
+
+  <h1>MERITE 2026</h1>
+
+  <h2>Celebrating Excellence</h2>
+
+  <p>
+    Honouring achievements.<br>
+    Celebrating talent. Inspiring tomorrow.
+  </p>
+
+  <div class="date">
+    28 NOVEMBER 2026
+  </div>
+</section>
+
+<main class="container">
+
+  <div class="toolbar">
+    <div>
+      <h2>Photo Gallery</h2>
+      <span id="photoCount">Loading photos...</span>
+    </div>
+
+    <button class="btn" onclick="shareAlbum()">
+      Share Album ↗
+    </button>
+  </div>
+
+  <div id="status">
+    Loading beautiful memories...
+  </div>
+
+  <div class="gallery" id="gallery"></div>
+
+</main>
+
+<div class="viewer"
+     id="viewer"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Photo viewer"
+     hidden>
+
+  <div class="viewer-top">
+
+    <strong id="counter"></strong>
+
+    <button onclick="closePhoto()"
+            aria-label="Close photo">
+      ✕
+    </button>
+
+  </div>
+
+  <div class="viewer-main">
+
+    <button onclick="changePhoto(-1)"
+            aria-label="Previous photo">
+      ❮
+    </button>
+
+    <img id="fullPhoto" alt="MERITE 2026">
+
+    <button onclick="changePhoto(1)"
+            aria-label="Next photo">
+      ❯
+    </button>
+
+  </div>
+
+  <div class="viewer-bottom">
+
+    <a id="downloadPhoto"
+       class="btn gold"
+       download>
+       ↓ Download Photo
+    </a>
+
+    <button onclick="sharePhoto()"
+            style="font-size:13px">
+      Share ↗
+    </button>
+
+    <p>Swipe left or right to explore photos</p>
+
+  </div>
+
+</div>
+
+<footer>
+
+  <h3>POYILOOR CENTRAL LP SCHOOL</h3>
+
+  <p>
+    Achieving Excellence Together
+    <br>1928 – 2026
+  </p>
+
+  <a href="../" class="btn gold">
+    ← Back to School Website
+  </a>
+
+  <p>
+    © 2026 Poyiloor Central LP School
+  </p>
+
+</footer>
+
+<script>
+
+const API =
+  "https://api.github.com/repos/vcreations503-maker/Poyiloor-central-lp/contents/merite-2026?ref=main";
+
+let photos = [];
+let current = 0;
+let startX = 0;
+let previousFocus = null;
+
+const gallery =
+  document.getElementById("gallery");
+
+const viewer =
+  document.getElementById("viewer");
+
+const statusBox =
+  document.getElementById("status");
+
+async function loadPhotos(){
+
+  try{
+
+    const response = await fetch(API);
+
+    if(!response.ok){
+      throw new Error("Unable to load photos");
+    }
+
+    const files = await response.json();
+
+    photos = files
+      .filter(file =>
+        file.type === "file" &&
+        /\.(jpg|jpeg|png|webp)$/i.test(file.name)
+      )
+      .sort((a,b) =>
+        a.name.localeCompare(
+          b.name,
+          undefined,
+          {numeric:true}
+        )
+      )
+      .map(file => ({
+        name:file.name,
+        url:encodeURIComponent(file.name)
+      }));
+
+    document.getElementById("photoCount")
+      .textContent = photos.length + " Photos";
+
+    if(!photos.length){
+      statusBox.textContent =
+        "Photos will be available soon.";
+      return;
+    }
+
+    statusBox.hidden = true;
+    gallery.replaceChildren();
+
+    photos.forEach((photo,index)=>{
+
+      const card = document.createElement("div");
+      card.className = "photo-card";
+
+      const img = document.createElement("img");
+      img.src = photo.url;
+      img.alt = "MERITE 2026 Photo " + (index+1);
+      img.loading = "lazy";
+      img.tabIndex = 0;
+
+      img.onclick = ()=>openPhoto(index);
+
+      img.onkeydown = event=>{
+        if(event.key === "Enter" ||
+           event.key === " "){
+          event.preventDefault();
+          openPhoto(index);
+        }
+      };
+
+      const info = document.createElement("div");
+      info.className = "photo-info";
+
+      const number = document.createElement("span");
+      number.className = "photo-number";
+      number.textContent =
+        "Photo " + String(index+1).padStart(2,"0");
+
+      const download = document.createElement("a");
+      download.className = "download";
+      download.href = photo.url;
+      download.download = photo.name;
+      download.textContent = "↓ Save";
+
+      info.append(number,download);
+      card.append(img,info);
+      gallery.appendChild(card);
+
+    });
+
+  }catch(error){
+
+    statusBox.hidden = false;
+
+    statusBox.textContent =
+      "Unable to load photos. Please refresh and try again.";
+
+    document.getElementById("photoCount")
+      .textContent = "Photo Gallery";
+
+  }
+
+}
+
+function openPhoto(index){
+
+  previousFocus = document.activeElement;
+
+  current = index;
+
+  viewer.hidden = false;
+
+  document.body.style.overflow = "hidden";
+
+  showPhoto();
+
+  viewer.querySelector("button").focus();
+
+}
+
+function showPhoto(){
+
+  const photo = photos[current];
+
+  document.getElementById("fullPhoto")
+    .src = photo.url;
+
+  document.getElementById("fullPhoto")
+    .alt = "MERITE 2026 Photo " + (current+1);
+
+  document.getElementById("counter")
+    .textContent =
+      (current+1) + " / " + photos.length;
+
+  const download =
+    document.getElementById("downloadPhoto");
+
+  download.href = photo.url;
+  download.download = photo.name;
+
+}
+
+function changePhoto(direction){
+
+  if(!photos.length)return;
+
+  current =
+    (current + direction + photos.length)
+    % photos.length;
+
+  showPhoto();
+
+}
+
+function closePhoto(){
+
+  viewer.hidden = true;
+
+  document.body.style.overflow = "";
+
+  if(previousFocus)previousFocus.focus();
+
+}
+
+viewer.addEventListener("touchstart",event=>{
+
+  startX = event.changedTouches[0].screenX;
+
+},{passive:true});
+
+viewer.addEventListener("touchend",event=>{
+
+  const difference =
+    event.changedTouches[0].screenX - startX;
+
+  if(Math.abs(difference)>50){
+
+    changePhoto(difference<0?1:-1);
+
+  }
+
+},{passive:true});
+
+document.addEventListener("keydown",event=>{
+
+  if(viewer.hidden)return;
+
+  if(event.key==="Escape")closePhoto();
+
+  if(event.key==="ArrowRight")changePhoto(1);
+
+  if(event.key==="ArrowLeft")changePhoto(-1);
+
+  if(event.key==="Tab"){
+
+    const controls =
+      viewer.querySelectorAll("button,a[href]");
+
+    const first = controls[0];
+    const last = controls[controls.length-1];
+
+    if(event.shiftKey &&
+       document.activeElement===first){
+      event.preventDefault();
+      last.focus();
+    }else if(!event.shiftKey &&
+       document.activeElement===last){
+      event.preventDefault();
+      first.focus();
+    }
+
+  }
+
+});
+
+async function shareLink(title,url){
+
+  try{
+
+    if(navigator.share){
+
+      await navigator.share({
+        title:title,
+        url:url
+      });
+
+    }else if(navigator.clipboard){
+
+      await navigator.clipboard.writeText(url);
+
+      alert("Link copied successfully!");
+
+    }else{
+
+      prompt("Copy this link:",url);
+
+    }
+
+  }catch(error){
+
+    if(error.name!=="AbortError"){
+      prompt("Copy this link:",url);
+    }
+
+  }
+
+}
+
+function shareAlbum(){
+
+  shareLink(
+    "MERITE 2026 | Poyiloor Central LP School",
+    window.location.href
+  );
+
+}
+
+function sharePhoto(){
+
+  if(!photos.length)return;
+
+  const url = new URL(
+    photos[current].url,
+    window.location.href
+  ).href;
+
+  shareLink("MERITE 2026 Photo",url);
+
+}
+
+loadPhotos();
+
+</script>
+
+</body>
+</html>
