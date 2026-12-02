@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class 5 Basic Science Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf5ef;color:#203b30;font-family:Nunito,'Noto Sans Malayalam',sans-serif}
+header{background:#0f3a2e;color:white;text-align:center;padding:25px 15px;border-bottom:4px solid #f2b632}
+header img{width:65px;height:65px;border-radius:50%;background:white}
+header h2{font-size:19px;margin:10px 0}
+header p{margin:5px}
+main{max-width:760px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:25px;border-radius:20px;box-shadow:0 5px 25px #0001;margin-bottom:20px}
+h2,h3{color:#17503f}
+header h2{color:white}
+button,select{font:inherit}
+select{width:100%;padding:15px;border:1px solid #b9cfc0;border-radius:10px;background:white;margin:15px 0}
+button{border:0;background:#17503f;color:white;padding:13px 20px;border-radius:10px;font-weight:900;cursor:pointer;margin:5px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.gold{background:#f2b632;color:#0f3a2e}
+.timer{position:sticky;top:0;z-index:10;background:#0f3a2e;color:#f2b632;text-align:center;padding:15px;border-radius:12px;font-size:24px;font-weight:900}
+.option{display:flex;align-items:center;gap:12px;padding:15px;margin:10px 0;background:#f3f7f4;border:2px solid transparent;border-radius:12px;cursor:pointer}
+.option:has(input:checked){background:#dceee2;border-color:#17503f}
+input[type=radio]{accent-color:#17503f;width:19px;height:19px;flex-shrink:0}
+.progress{height:9px;background:#dce9df;border-radius:10px;overflow:hidden;margin:15px 0}
+#bar{height:100%;background:#24976a;width:0%;transition:.2s}
+.hidden{display:none!important}
+.controls{display:flex;justify-content:space-between;flex-wrap:wrap}
+.score{font-size:58px;font-weight:900;color:#17503f;text-align:center}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:12px 7px;border-bottom:1px solid #e3eae5}
+th{background:#17503f;color:white}
+svg{display:block;max-width:100%;height:170px;margin:15px auto}
+.note{font-size:13px;color:#60756a}
+footer{text-align:center;padding:25px;font-size:13px}
+a{color:#17503f;font-weight:700}
+</style>
+</head>
+<body>
+
+<header>
+<img src="logo.png" alt="School Logo">
+<h2>POYILOOR CENTRAL LP SCHOOL</h2>
+<p>CLASS 5 · BASIC SCIENCE</p>
+<p>MODEL EXAMINATION</p>
+</header>
+
+<main>
+
+<div class="card" id="start">
+<h2>അടിസ്ഥാനശാസ്ത്രം</h2>
+<p>ജീവനുള്ള വിത്തുകൾ & ജലം ജീവനാണ്</p>
+<p>📝 20 Questions · 20 Marks</p>
+<p>⏱️ 20 Minutes</p>
+<label for="student">നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക</label>
+<select id="student">
+<option value="">Select Student</option>
+<option>THWAHA</option>
+<option>ADINAN</option>
+<option>AFTHAH</option>
+<option>MUHAMMED</option>
+<option>ZIYAD</option>
+<option>RIZWAN</option>
+</select>
+<button class="gold" onclick="startExam()">Start Examination →</button>
+<p class="note">സമയം അവസാനിക്കുമ്പോൾ പരീക്ഷ സ്വയം സമർപ്പിക്കപ്പെടും.</p>
+</div>
+
+<div id="exam" class="hidden">
+<div class="timer" id="timer">20:00</div>
+<div class="card">
+<p id="questionNumber"></p>
+<div class="progress"><div id="bar"></div></div>
+<h3 id="question"></h3>
+<div id="diagram"></div>
+<div id="options"></div>
+<div class="controls">
+<button id="prev" onclick="move(-1)">← Previous</button>
+<button id="next" onclick="move(1)">Next →</button>
+</div>
+<p id="answered"></p>
+<button class="gold" onclick="submitExam(false)">Submit Exam</button>
+</div>
+</div>
+
+<div class="card hidden" id="result">
+<h2 style="text-align:center">🎉 Examination Completed</h2>
+<h3 id="resultName" style="text-align:center"></h3>
+<div class="score" id="score"></div>
+<p id="percentage" style="text-align:center"></p>
+<p id="rank" style="text-align:center"></p>
+<p id="saveStatus"></p>
+<button onclick="loadBoard()">Refresh Rank Board</button>
+</div>
+
+<div class="card">
+<h2>🏆 Rank Board</h2>
+<table>
+<thead>
+<tr><th>Rank</th><th>Student</th><th>Score</th></tr>
+</thead>
+<tbody id="board"></tbody>
+</table>
+<p id="boardStatus" class="note"></p>
+</div>
+
+<a href="index.html">← Back to School Website</a>
+</main>
+
+<footer>POYILOOR CENTRAL LP SCHOOL · ESTD. 1928</footer>
+
+<script>
+const API = "";
+const EXAM_ID = "CLASS5-SCIENCE-01";
+const students = [
+"THWAHA","ADINAN","AFTHAH",
+"MUHAMMED","ZIYAD","RIZWAN"
+];
+
+const diagrams = {
+root:`<svg viewBox="0 0 300 180">
+<path d="M150 5 L150 65" stroke="#288447" stroke-width="8"/>
+<path d="M20 65 H280" stroke="#9b7047" stroke-width="3"/>
+<g stroke="#a77b42" stroke-width="3" fill="none">
+<path d="M150 65 Q90 100 65 165"/>
+<path d="M150 65 Q115 120 110 175"/>
+<path d="M150 65 Q140 115 135 170"/>
+<path d="M150 65 Q170 120 175 175"/>
+<path d="M150 65 Q195 110 220 165"/>
+<path d="M150 65 Q220 90 255 150"/>
+</g></svg>`,
+
+leaf:`<svg viewBox="0 0 300 180">
+<path d="M150 170 Q80 90 150 5 Q220 90 150 170" fill="#85bd62" stroke="#267849" stroke-width="2"/>
+<g fill="none" stroke="#267849" stroke-width="2">
+<path d="M150 170 V5"/>
+<path d="M150 170 Q120 80 150 5"/>
+<path d="M150 170 Q180 80 150 5"/>
+<path d="M150 170 Q95 80 150 5"/>
+<path d="M150 170 Q205 80 150 5"/>
+</g></svg>`,
+
+wind:`<svg viewBox="0 0 300 180">
+<g stroke="#9ba7a0" stroke-width="2">
+<path d="M150 90 L85 25 M150 90 L110 10 M150 90 L150 5 M150 90 L190 10 M150 90 L215 25 M150 90 L65 60 M150 90 L235 60"/>
+</g>
+<path d="M150 90 V140" stroke="#795b37" stroke-width="3"/>
+<ellipse cx="150" cy="150" rx="6" ry="15" fill="#795b37"/>
+<g stroke="#81b8d1" fill="none" stroke-width="3">
+<path d="M10 110 H90 M15 130 H100 M190 105 H285"/>
+</g></svg>`
+};
+
+const questions = [
+{
+q:"വിത്ത് മുളയ്ക്കാൻ പൊതുവെ ആവശ്യമില്ലാത്ത ഘടകം ഏത്?",
+o:["ജലം","വായു","അനുയോജ്യമായ താപനില","സൂര്യപ്രകാശം"],a:3
+},
+{
+q:"വിത്ത് മുളയ്ക്കുമ്പോൾ ആദ്യം പുറത്തുവരുന്ന ഭാഗം ഏത്?",
+o:["ബീജശീർഷം","ബീജമൂലം","ഇല","പൂവ്"],a:1
+},
+{
+q:"ബീജപത്രത്തിന്റെ പ്രധാന ധർമ്മം എന്താണ്?",
+o:["ജലം ആഗിരണം ചെയ്യുക","വളരുന്ന ഭ്രൂണത്തിന് പോഷണം നൽകുക","വിത്തുവിതരണം നടത്തുക","പൂക്കൾ ഉണ്ടാക്കുക"],a:1
+},
+{
+q:"താഴെ കൊടുത്തവയിൽ ഏകബീജപത്ര സസ്യം ഏത്?",
+o:["പയർ","കടല","നെല്ല്","മാവ്"],a:2
+},
+{
+q:"പയർ ചെടിയുടെ വേരുപടലവും സിരാവിന്യാസവും ഏതൊക്കെ?",
+o:["നാരുവേര്, സമാന്തരം","തായ്‌വേര്, സമാന്തരം","നാരുവേര്, ജാലിക","തായ്‌വേര്, ജാലിക"],a:3
+},
+{
+q:"ചിത്രത്തിൽ കാണുന്ന വേരുപടലം തിരിച്ചറിയുക.",
+image:"root",
+o:["തായ്‌വേര് പടലം","നാരുവേര് പടലം","ശ്വസനവേര്","താങ്ങുവേര്"],a:1
+},
+{
+q:"ചിത്രത്തിലെ ഇലയുടെ സിരാവിന്യാസം ഏത്?",
+image:"leaf",
+o:["ജാലികാ സിരാവിന്യാസം","സമാന്തര സിരാവിന്യാസം","സിരകളില്ലാത്ത ഇല","ഇവയൊന്നുമല്ല"],a:1
+},
+{
+q:"ചിത്രത്തിലെ വിത്ത് വിതരണം ചെയ്യപ്പെടുന്നത് എങ്ങനെ?",
+image:"wind",
+o:["ജലം വഴി","കാറ്റ് വഴി","പൊട്ടിത്തെറിച്ച്","മൃഗങ്ങൾ വഴി"],a:1
+},
+{
+q:"തേങ്ങയുടെ വിത്തുവിതരണത്തിന് പ്രധാനമായും സഹായിക്കുന്ന ഘടകം ഏത്?",
+o:["കാറ്റ്","ജലം","പൊട്ടിത്തെറിക്കൽ","പ്രാണികൾ"],a:1
+},
+{
+q:"ബീജശീർഷം വളർന്ന് രൂപപ്പെടുന്നത് എന്താണ്?",
+o:["വേര്","കാണ്ഡവും ഇലകളും","വിത്തിന്റെ പുറംതോട്","ബീജപത്രം"],a:1
+},
+{
+q:"ഭൂമിയുടെ ഉപരിതലത്തിൽ ഏകദേശം എത്ര ശതമാനം ജലമാണ്?",
+o:["29%","50%","71%","90%"],a:2
+},
+{
+q:"ജലത്തിന്റെ മൂന്ന് അവസ്ഥകൾ ഏതൊക്കെ?",
+o:["ഖരം, ദ്രാവകം, വാതകം","ഖരം, മണ്ണ്, വായു","ദ്രാവകം, വെളിച്ചം, ചൂട്","മഞ്ഞ്, മണ്ണ്, കല്ല്"],a:0
+},
+{
+q:"ശുദ്ധജലത്തിന്റെ പ്രത്യേകതയല്ലാത്തത് ഏത്?",
+o:["നിറമില്ല","ഗന്ധമില്ല","രുചിയില്ല","പ്രത്യേക ഗന്ധമുണ്ട്"],a:3
+},
+{
+q:"ഉപ്പ് വെള്ളത്തിൽ ലയിപ്പിക്കുമ്പോൾ ലീനം ഏത്?",
+o:["ജലം","ഉപ്പ്","ലായനി","പാത്രം"],a:1
+},
+{
+q:"പഞ്ചസാര ലായനിയിലെ ലായകം ഏത്?",
+o:["പഞ്ചസാര","ജലം","ഉപ്പ്","വായു"],a:1
+},
+{
+q:"കലങ്ങിയ വെള്ളത്തിലെ മണ്ണ് അടിയിൽ അടിയുന്ന പ്രക്രിയ ഏത്?",
+o:["ബാഷ്പീകരണം","ഉരുകൽ","അവസാദനം","ഘനീഭവിക്കൽ"],a:2
+},
+{
+q:"വെള്ളം അരിപ്പയിലൂടെ കടത്തിവിട്ട് മാലിന്യങ്ങൾ നീക്കുന്ന പ്രക്രിയ ഏത്?",
+o:["അരിച്ചെടുക്കൽ","തിളപ്പിക്കൽ","ഉരുകൽ","ബാഷ്പീകരണം"],a:0
+},
+{
+q:"ജലത്തിലെ രോഗകാരികളായ സൂക്ഷ്മജീവികളെ നശിപ്പിക്കാൻ വീട്ടിൽ സ്വീകരിക്കാവുന്ന മാർഗം ഏത്?",
+o:["തണുപ്പിക്കൽ","നിറം ചേർക്കൽ","തിളപ്പിക്കൽ","പഞ്ചസാര ചേർക്കൽ"],a:2
+},
+{
+q:"മഴവെള്ളം ഉപയോഗിച്ച് കിണറിലെ ജലലഭ്യത വർധിപ്പിക്കുന്ന മാർഗം ഏത്?",
+o:["വനനശീകരണം","കിണർ റീചാർജിങ്","ജലം പാഴാക്കൽ","മണ്ണ് നീക്കം ചെയ്യൽ"],a:1
+},
+{
+q:"ഐസ് ജലമായി മാറുന്ന പ്രക്രിയ ഏത്?",
+o:["ഘനീഭവിക്കൽ","ബാഷ്പീകരണം","ഉരുകൽ","അവസാദനം"],a:2
+}
+];
+
+const $ = id => document.getElementById(id);
+let name="",current=0,deadline=0,timer=null,finished=false;
+let answers=Array(questions.length).fill(null);
+
+function startExam(){
+name=$("student").value;
+if(!name){alert("നിങ്ങളുടെ പേര് തിരഞ്ഞെടുക്കുക");return;}
+if(localStorage.getItem(EXAM_ID+"-"+name)){
+alert("ഈ ബ്രൗസറിൽ ഈ പേരിൽ പരീക്ഷ നേരത്തെ പൂർത്തിയാക്കിയിട്ടുണ്ട്.");
+return;
+}
+$("start").classList.add("hidden");
+$("exam").classList.remove("hidden");
+deadline=Date.now()+20*60*1000;
+render();
+tick();
+timer=setInterval(tick,250);
+}
+
+function tick(){
+const left=Math.max(0,Math.ceil((deadline-Date.now())/1000));
+$("timer").textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+if(left===0)submitExam(true);
+}
+
+function render(){
+const item=questions[current];
+$("questionNumber").textContent="Question "+(current+1)+" / "+questions.length;
+$("question").textContent=item.q;
+$("diagram").innerHTML=item.image?diagrams[item.image]:"";
+$("options").replaceChildren();
+item.o.forEach((option,i)=>{
+const label=document.createElement("label");
+label.className="option";
+const input=document.createElement("input");
+input.type="radio";
+input.name="answer";
+input.checked=answers[current]===i;
+input.onchange=()=>{
+answers[current]=i;
+updateProgress();
+};
+label.append(input,document.createTextNode(option));
+$("options").append(label);
+});
+$("prev").disabled=current===0;
+$("next").disabled=current===questions.length-1;
+updateProgress();
+}
+
+function updateProgress(){
+const count=answers.filter(a=>a!==null).length;
+$("answered").textContent=count+" / 20 Answered";
+$("bar").style.width=(count/20*100)+"%";
+}
+
+function move(direction){
+current=Math.max(0,Math.min(19,current+direction));
+render();
+}
+
+async function submitExam(auto){
+if(finished)return;
+if(!auto&&!confirm("പരീക്ഷ സമർപ്പിക്കട്ടേ?"))return;
+finished=true;
+clearInterval(timer);
+const score=questions.reduce((total,q,i)=>total+(answers[i]===q.a?1:0),0);
+$("exam").classList.add("hidden");
+$("result").classList.remove("hidden");
+$("resultName").textContent=name;
+$("score").textContent=score+" / 20";
+$("percentage").textContent=(score*5)+"%";
+$("saveStatus").textContent="Result saving...";
+const record={exam:EXAM_ID,name,score,answers};
+localStorage.setItem(EXAM_ID+"-"+name,JSON.stringify(record));
+
+if(!API){
+$("saveStatus").textContent="Score saved on this device only. Online database is not connected.";
+loadBoard();
+return;
+}
+try{
+await fetch(API,{
+method:"POST",
+mode:"no-cors",
+body:JSON.stringify(record)
+});
+$("saveStatus").textContent="Result sent. Refresh the Rank Board to verify.";
+await loadBoard();
+}catch(e){
+$("saveStatus").textContent="Online saving failed. Score remains on this device.";
+}
+}
+
+async function loadBoard(){
+let results=[];
+if(API){
+try{
+const response=await fetch(API+"?exam="+encodeURIComponent(EXAM_ID),{cache:"no-store"});
+results=await response.json();
+if(!Array.isArray(results))throw new Error();
+$("boardStatus").textContent="Online results";
+}catch(e){
+$("boardStatus").textContent="Online results unavailable.";
+return;
+}
+}else{
+students.forEach(s=>{
+try{
+const r=JSON.parse(localStorage.getItem(EXAM_ID+"-"+s));
+if(r)results.push(r);
+}catch(e){}
+});
+$("boardStatus").textContent="Preview: results from this device only.";
+}
+results.sort((a,b)=>b.score-a.score);
+$("board").replaceChildren();
+let rank=0,lastScore=null;
+results.forEach((r,i)=>{
+if(r.score!==lastScore)rank=i+1;
+lastScore=r.score;
+addRow(rank,r.name,r.score+" / 20");
+if(finished&&r.name===name)
+$("rank").textContent=(API?"Rank: ":"Device rank: ")+rank;
+});
+students.filter(s=>!results.some(r=>r.name===s))
+.forEach(s=>addRow("—",s,"Pending"));
+}
+
+function addRow(rank,name,score){
+const row=document.createElement("tr");
+[rank===1?"🥇 1":rank===2?"🥈 2":rank===3?"🥉 3":rank,name,score]
+.forEach(value=>{
+const cell=document.createElement("td");
+cell.textContent=value;
+row.append(cell);
+});
+$("board").append(row);
+}
+loadBoard();
+</script>
+</body>
+</html>
